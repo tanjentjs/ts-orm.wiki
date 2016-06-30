@@ -33,4 +33,13 @@
 1. 
 1. Configure your dependency manager to rewrite the import path to load the angular2 code instead of the node code
     * Webpack
-        1. 
+        1. Add
+         ```ts
+         import {Rewriter} from 'tanjentjs-ts-orm/webpack';
+         ```
+         to the top of your webpack file
+        2. Add 
+         ```ts
+         new Rewriter('angular2')
+         ```
+         As a webpack plugin
