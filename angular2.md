@@ -25,9 +25,9 @@
             return res;
         }
 
-	public setOptions(options: RequestOptions): RequestOptions {
+        public setOptions(options: RequestOptions): RequestOptions {
             return options;
-	}
+        }
     }
     ```
 1. Add the AuthHandler to angular2's DI either by adding AuthHandler from 'tanjentjs-ts-orm/angular2' or 
