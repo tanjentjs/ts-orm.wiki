@@ -17,7 +17,7 @@
     
     Hint: This system does not handle any authentication or authorization for you, you will need to manage
     that on your own and potentially add it above/below the handle method call
-5. Finally make sure your ORM objects get loaded and ran, this is needed to prime the system by running
+5. Finally make sure your objects get loaded and ran, this is needed to prime the system by running
     the decorators
 5. You may then use the following api
     * /object/{registerParam}.{className}
