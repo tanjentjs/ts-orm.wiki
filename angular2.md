@@ -30,16 +30,35 @@
 	}
     }
     ```
-1. 
-1. Configure your dependency manager to rewrite the import path to load the angular2 code instead of the node code
+1. Add the AuthHandler to angular2's DI either by adding AuthHandler from 'tanjentjs-ts-orm/angular2' or 
+    (if you have a custom auth handler) by doing the following
+    1. Add 
+
+        ```ts
+        import { AuthHandler as ORMAuthHandler } from 'tanjentjs-ts-orm/angular2';
+        ```
+    to the top of your bootstrap file
+    1. Inject your auth handler at the top of your bootstrap file ex.
+
+        ```ts
+        import { AuthHandler } from './services/AuthHandler';
+        ```
+    1. Add the following to your bootstrapped provider list
+
+        ```ts
+        { provide: ORMAuthHandler, useClass: AuthHandler }
+        ```
+1. Configure your dependency packer or loader to rewrite the import path to load the angular2 code instead of the node code
     * Webpack
         1. Add
+
          ```ts
          import {Rewriter} from 'tanjentjs-ts-orm/webpack';
          ```
          to the top of your webpack file
         2. Add 
+
          ```ts
          new Rewriter('angular2')
          ```
-         As a webpack plugin
+         as a webpack plugin
