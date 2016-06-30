@@ -1,0 +1,14 @@
+1. Run through the node and node http api instructions, those are needed.
+2. Place your objects created for node into a location accessible by both the node application and your angular2 application.
+    * Leave the references to tanjentjs-ts-orm/node alone, we will be addressing these later.
+    * This can be a shared folder within the same project or a module that is imported by both. 
+      If you do have separate projects for your front end and back end make sure this module is installed in both
+3. Make sure there is an @Injectable() line above each of your Data Connections. This class will need to be injected in your angular code like any other service. Also this line should not hurt any node application which is using these directly. You may see a very minor memory usage for loading the angular library.
+4. Install extra dependencies in your angular project or the shared project
+    
+    ```bash
+    npm install --save @angular/http @angular/core rxjs@5.0.0-beta.6 zone.js @angular/platform-browser @angular/common @angular/compiler
+    ```
+5. Configure your dependency manager to rewrite the import path to load the angular2 code instead of the node code
+    * Webpack
+        1. 
