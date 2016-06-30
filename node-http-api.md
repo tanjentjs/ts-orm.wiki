@@ -7,7 +7,14 @@
 4. Then add this to your request handler
     ```ts
     if (requestData.url.startsWith('/object')) {
-        ormHTTP.handle(requestData, responseData);
+        ormHTTP.handle(requestData, responseData).then(
+            (response: string) => responseData.end(response),
+            (err: string) => {
+                console.error('ORM Error', err);
+                responseData.statusCode = 500;
+                responseData.end('');
+            }
+        );
     } else {
         // The rest of your handler
     }
