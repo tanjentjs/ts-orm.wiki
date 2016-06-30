@@ -2,7 +2,7 @@
     ```ts
     import {connect} from 'tanjentjs-ts-orm/node';
 
-    connect('database', 'username', 'password')
+    connect('databaseName', 'username', 'password')
     ```
     Note: You can also add a fourth paramter of type [sequelize.Options](http://docs.sequelizejs.com/en/latest/api/sequelize/)
 2. Create your object file
