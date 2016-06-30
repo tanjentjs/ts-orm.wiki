@@ -22,6 +22,7 @@
 1. Create your object file
     ```ts
     import {DataContract, DataConnection, register, field} from 'tanjentjs-ts-orm/node';
+    import {Injector} from '@angular/core';
     
     export class UserContract extends DataContract {
     	@field()
@@ -30,11 +31,13 @@
     
     @register('core')
     export class User extends DataConnection<UserContract> {
+    	constructor(private injector?: Injector) { super(injector); }
     	protected getContract() {
     		return UserContract;
     	}
     }
     ```
-    Note: The @register line is only necessary if using the api layer
+    Note: The @register line is only necessary if using the api layer, the constructor line and injector import are
+          only necessary if you want to use the angular2 connector
 1. Use the DataConnection object, it should have methods which return promises to your
     DataContract object
