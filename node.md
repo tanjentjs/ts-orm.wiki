@@ -1,3 +1,17 @@
+1. Install extra dependancies for node support
+    ```bash
+    npm install sequlize
+    typings install --save sequelize
+    typings install --save --global env~node
+    ````
+1. Install a database driver supported by [sequelize](http://docs.sequelizejs.com/en/latest/docs/getting-started/).
+    As of writing this you need one of the following
+    ```bash
+    npm install --save pg pg-hstore
+    npm install --save mysql
+    npm install --save sqlite3
+    npm install --save tedious // MSSQL
+    ```
 1. In your index file add the following
     ```ts
     import {connect} from 'tanjentjs-ts-orm/node';
@@ -5,7 +19,7 @@
     connect('databaseName', 'username', 'password')
     ```
     Note: You can also add a fourth paramter of type [sequelize.Options](http://docs.sequelizejs.com/en/latest/api/sequelize/)
-2. Create your object file
+1. Create your object file
     ```ts
     import {DataContract, DataConnection, register, field} from 'tanjentjs-ts-orm/node';
     
@@ -22,5 +36,5 @@
     }
     ```
     Note: The @register line is only necessary if using the api layer
-3. Use the DataConnection object, it should have methods which return promises to your
+1. Use the DataConnection object, it should have methods which return promises to your
     DataContract object
