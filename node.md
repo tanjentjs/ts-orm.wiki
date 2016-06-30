@@ -15,7 +15,6 @@
     	public username: string;
     }
     
-    @Injectable()
     @register('core')
     export class User extends DataConnection<UserContract> {
     	protected getContract() {
@@ -23,6 +22,6 @@
     	}
     }
     ```
-    Note: The @register and @Injectable lines are only necessary if using the api layer
+    Note: The @register line is only necessary if using the api layer
 3. Use the DataConnection object, it should have methods which return promises to your
     DataContract object
