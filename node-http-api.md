@@ -2,7 +2,7 @@
 2. Go to your node webserver and make sure you have the connect line (from the node instructions) outside your http handlers
 3. Next add the following to the top of your http handler file
     ```ts
-    import {HTTP as ormHTTP} from 'tanjentjs-ts-orm/node/http';
+    import {HTTP as ormHTTP} from 'tanjentjs-ts-orm/node';
     ```
 4. Then add this to your request handler
     ```ts
