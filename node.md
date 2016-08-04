@@ -37,8 +37,8 @@
     	}
     }
     ```
-    Note: The @register line is only necessary if using the api layer, the constructor line and injector import are
-          only necessary if you want to use the angular2 connector
+    Note: The @register line is only necessary if using the api layer or relationships, the constructor line and
+          injector import are only necessary if you want to use the angular2 connector
 1. Use the DataConnection object, it should have methods which return promises to your
     DataContract object
 
