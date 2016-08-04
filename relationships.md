@@ -1,4 +1,4 @@
-* All foreign key relationships are just special fields on data contracts of the type foreignKeyType<T extends DataContract>
+* All foreign key relationships are just special fields on data contracts of the type foreignKeyType<T extends DataContract> with a slightly different decorator
 * These fields have two methods
    * fetch()
      * Returns a promise to the related object(s)
@@ -17,7 +17,7 @@ Example
 -------
 Starting with two data contracts
 ```ts
-    import {DataContract} from 'tanjentjs-ts-orm/node';
+    import {DataContract, field} from 'tanjentjs-ts-orm/node';
 
     export class ContractOne extends DataContract {
     	@field()
@@ -31,20 +31,20 @@ Starting with two data contracts
 ```
 Import the required relationship from the node library and add the field
 ```ts
-    import {DataContract} from 'tanjentjs-ts-orm/node';
-    import {OneToOne} from 'tanjentjs-ts-orm/node/relationships';
+    import {DataContract, field} from 'tanjentjs-ts-orm/node';
+    import {OneToOne, relatedField} from 'tanjentjs-ts-orm/node/relationships';
 
     export class ContractOne extends DataContract {
     	@field()
     	public data: string;
-    	@field()
+    	@relatedField(ContractTwo)
     	public ContractTwo: OneToOne<ContractTwo>;
     }
 
     export class ContractTwo extends DataContract {
     	@field()
     	public data: string;
-    	@field()
+    	@relatedField(ContractOne)
     	public OtherContract: OneToOne<ContractOne>;
     }
 ```
