@@ -37,3 +37,7 @@
         * PUT - This updates an object. The body payload should be the fields to update. Returns the resulting
           object.
         * DELETE - This deletes an object.
+
+Hiding things from the api
+--------------------------
+You can supply a second parameter to both register and field which specifies if the object or fields should be hidden from the api. In both cases the default is to show all objects and fields in the api
