@@ -6,6 +6,7 @@
      * Returns a promise to update the record
 * All of the foreign key objects have a static fetch method for reverse lookups when the other side of the relationship doesn't reciprocate the relationship
 * All relationships use join tables to simplify object -> database table reconciliation
+  * These tables may not be created until an object with the relationship is acted upon
 * The following relationship types are supported
    * OneToOne
    * OneToMany (Represents the one side of the relationship)
