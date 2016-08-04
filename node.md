@@ -40,6 +40,7 @@
     Note: The constructor line and injector import are only necessary if you want to use the angular2 connector.
 1. Use the DataConnection object, it should have methods which return promises to your
     DataContract object
+1. If you want to use foreign key relationships see [[relationships]]
 
 Logging
 -------
