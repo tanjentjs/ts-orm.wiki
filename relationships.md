@@ -12,7 +12,8 @@
    * ManyToOne (Represents the many side of the relationship)
    * ManyToMany
 
-Example:
+Example
+-------
 Starting with two data contracts
 ```ts
     import {DataContract} from 'tanjentjs-ts-orm/node';
