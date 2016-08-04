@@ -45,5 +45,5 @@
 Logging
 -------
 If you need extra logging you can get it one of two ways.
-1. Set DEBUG=ts-orm* as an environment variable
+1. Set DEBUG=ts-orm:* as an environment variable
 2. Supply a fifth parameter to connect which conforms to the node.ILogger interface
