@@ -19,12 +19,20 @@
     connect('databaseName', 'username', 'password')
     ```
     Note: You can also add a fourth paramter of type [sequelize.Options](http://docs.sequelizejs.com/en/latest/api/sequelize/)
+1. Create a base contract which contains a module name, this will get used to uniquely identify tables comming from your module
+    ```ts
+    import {DataContract} from 'tanjentjs-ts-orm/node';
+    class BaseContract {
+        public static moduleName = 'test';
+    }
+    ```
 1. Create your object file
     ```ts
-    import {DataContract, DataConnection, register, field} from 'tanjentjs-ts-orm/node';
+    import {BaseContract} from 'location/of/baseContract/file';
+    import {DataConnection, register, field} from 'tanjentjs-ts-orm/node';
     import {Injector} from '@angular/core';
     
-    export class UserContract extends DataContract {
+    export class UserContract extends BaseContract {
     	@field()
     	public username: string;
     }
