@@ -1,17 +1,24 @@
 * All foreign key relationships are just special fields on data contracts of the type foreignKeyType<T extends DataContract> with a slightly different decorator
-* These fields have two methods
-   * fetch()
-     * Returns a promise to the related object(s)
-   * set(obj: T)
-     * Returns a promise to update the record
 * All of the foreign key objects have a static fetch method for reverse lookups when the other side of the relationship doesn't reciprocate the relationship
 * All relationships use join tables to simplify object -> database table reconciliation
   * These tables may not be created until an object with the relationship is acted upon
 * The following relationship types are supported
    * OneToOne
-   * OneToMany (Represents the one side of the relationship, returning an array)
-   * ManyToOne (Represents the many side of the relationship, returning one object)
+     * fetch()
+       * Returns a promise to the related object
+     * set(obj: T)
+       * Returns a promise to update the record
+   * OneToMany (Represents the one side of the relationship)
+     * fetch()
+       * Returns a promise to the related objects
+   * ManyToOne (Represents the many side of the relationship)
+     * fetch()
+       * Returns a promise to the related object
+     * set(obj: T)
+       * Returns a promise to update the record
    * ManyToMany
+     * fetch()
+       * Returns a promise to the related objects
 
 Example
 -------
