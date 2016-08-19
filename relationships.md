@@ -9,8 +9,8 @@
   * These tables may not be created until an object with the relationship is acted upon
 * The following relationship types are supported
    * OneToOne
-   * OneToMany (Represents the one side of the relationship)
-   * ManyToOne (Represents the many side of the relationship)
+   * OneToMany (Represents the one side of the relationship, returning an array)
+   * ManyToOne (Represents the many side of the relationship, returning one object)
    * ManyToMany
 
 Example
